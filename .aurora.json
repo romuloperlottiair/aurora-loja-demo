@@ -1,0 +1,7 @@
+{
+  "entity": "component:default/legacy-accounts",
+  "cache_minutes": 60,
+  "documents": {
+    "regras-cupom": "loja-cupom-desconto"
+  }
+}

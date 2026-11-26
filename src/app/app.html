@@ -1,0 +1,94 @@
+<div class="page">
+  <header class="topbar">
+    <a class="brand" href="#inicio" aria-label="Aurora Lab, início">
+      <span class="brand-mark" aria-hidden="true">✦</span>
+      <span>AURORA <small>LAB</small></span>
+    </a>
+    <span class="top-note"><span class="status-dot"></span> AMBIENTE DE DEMONSTRAÇÃO</span>
+  </header>
+
+  <main id="inicio">
+    <section class="intro">
+      <div>
+        <p class="eyebrow"><span>01</span> LABORATÓRIO DE MODERNIZAÇÃO</p>
+        <h1>Um pedido simples.<br><em>Duas histórias.</em></h1>
+        <p class="intro-copy">Explore como o agente entende regras existentes e transforma documentação em novas funcionalidades.</p>
+      </div>
+      <aside class="intro-aside">
+        <span class="spark" aria-hidden="true">✳</span>
+        <p>DO LEGADO<br><strong>AO NOVO</strong></p>
+        <span class="aside-number">01 — 02</span>
+      </aside>
+    </section>
+
+    <section class="scenario-strip" aria-label="Cenários da demonstração">
+      <div class="scenario">
+        <span class="scenario-icon">01</span>
+        <div><strong>Entender o legado</strong><small>Regras em código, prontas para descoberta</small></div>
+        <span class="tag live">FUNCIONAL</span>
+      </div>
+      <div class="scenario">
+        <span class="scenario-icon lilac">02</span>
+        <div><strong>Criar a partir da documentação</strong><small>Regras no TechDocs, implementação pendente</small></div>
+        <span class="tag pending">A IMPLEMENTAR</span>
+      </div>
+    </section>
+
+    <div class="content-heading">
+      <div><p class="eyebrow"><span>✦</span> CENÁRIO INTERATIVO</p><h2>Simulador de pedido</h2></div>
+      <p>Sem pagamentos reais.<br>Altere os campos e observe os resultados.</p>
+    </div>
+
+    <div class="workspace">
+      <section class="card product-card" aria-labelledby="product-heading">
+        <div class="card-top"><span class="step-number">01 / PEDIDO</span><span class="tag live"><span class="status-dot"></span> LEGADO ATIVO</span></div>
+        <div class="product">
+          <div class="product-art" aria-hidden="true"><span>✳</span><small>AURORA<br>OBJECTS</small></div>
+          <div class="product-info">
+            <p class="product-category">COLEÇÃO ESSENCIAL</p>
+            <h3 id="product-heading">Caderno Aurora</h3>
+            <p>Um produto fictício para explorar regras de negócio.</p>
+            <strong>{{ unitPriceCents / 100 | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</strong><small> por unidade</small>
+          </div>
+        </div>
+        <div class="divider"></div>
+        <div class="field-row">
+          <div><label for="quantity">Quantidade</label><p>Escolha de 1 a 10 unidades.</p></div>
+          <input id="quantity" name="quantity" type="number" min="1" max="10" step="1" [ngModel]="quantity()" (ngModelChange)="quantity.set($event)" aria-describedby="quantity-help">
+        </div>
+        <p id="quantity-help" class="input-error" role="status">@if (!quote()) { Informe uma quantidade inteira entre 1 e 10. }</p>
+        <div class="divider"></div>
+        <label class="vip-row" for="vip">
+          <span><strong>Cliente VIP</strong><small>Ative para simular o benefício do legado.</small></span>
+          <input id="vip" type="checkbox" [ngModel]="vip()" (ngModelChange)="vip.set($event)">
+        </label>
+      </section>
+
+      <section class="card summary-card" aria-labelledby="summary-heading">
+        <div class="card-top"><span class="step-number">02 / RESUMO</span><span class="summary-symbol">↗</span></div>
+        <h3 id="summary-heading">Seu pedido</h3>
+        <p class="summary-copy">O cálculo é atualizado a cada alteração.</p>
+        @if (quote(); as current) {
+          <div class="totals">
+            <div><span>Subtotal</span><strong>{{ current.subtotalCents / 100 | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</strong></div>
+            <div><span>Desconto VIP</span><strong class="discount">− {{ current.discountCents / 100 | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</strong></div>
+            <div><span>Entrega</span><strong>{{ current.shippingCents === 0 ? 'Grátis' : (current.shippingCents / 100 | currency:'BRL':'symbol':'1.2-2':'pt-BR') }}</strong></div>
+          </div>
+          <div class="total-row"><span>Total estimado<small>Valores fictícios, sem pagamento real</small></span><strong>{{ current.totalCents / 100 | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</strong></div>
+          <div class="delivery-note"><span>✦</span> {{ current.shippingCents === 0 ? 'Entrega grátis aplicada ao pedido.' : 'Entrega grátis em pedidos a partir de R$ 200,00 após descontos.' }}</div>
+        } @else {
+          <p class="invalid-summary" role="status">Corrija a quantidade para calcular o pedido.</p>
+        }
+      </section>
+    </div>
+
+    <section class="coupon-card" aria-labelledby="coupon-heading">
+      <div class="coupon-icon" aria-hidden="true">%</div>
+      <div class="coupon-description"><div class="coupon-title"><h3 id="coupon-heading">Cupom de desconto</h3><span class="tag pending">CENÁRIO 02</span></div><p>A interface está preparada. As regras estão no TechDocs e a implementação será feita pelo agente.</p></div>
+      <div class="coupon-action"><label class="visually-hidden" for="coupon">Cupom</label><input id="coupon" placeholder="Digite seu cupom" disabled><button type="button" disabled>Aplicar →</button><small>Disponível após implementar a funcionalidade.</small></div>
+    </section>
+
+    <section class="footer-note"><span>✦</span><p><strong>Uma demonstração, duas possibilidades.</strong> Use o agente para documentar o legado ou implementar a funcionalidade pendente.</p><span class="footer-mark">A / LAB</span></section>
+  </main>
+  <footer><span>AURORA LAB <b>•</b> EXPERIÊNCIA LOCAL</span><span>FEITO PARA EXPLORAR O POSSÍVEL ↗</span></footer>
+</div>
