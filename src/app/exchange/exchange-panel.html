@@ -1,0 +1,42 @@
+<section class="exchange" aria-labelledby="exchange-heading">
+  <div class="heading">
+    <div>
+      <p class="eyebrow">✦ &nbsp; NOVO CENÁRIO INTERATIVO</p>
+      <h2 id="exchange-heading">Solicitação de troca</h2>
+      <p class="intro">Simule uma análise de troca com dados fictícios, sem registrar uma solicitação real.</p>
+    </div>
+    <span class="badge">LEGADO FUNCIONAL</span>
+  </div>
+
+  <div class="layout">
+    <div class="fields">
+      <div class="days-field">
+        <label for="exchange-days">Dias desde a compra</label>
+        <input id="exchange-days" type="number" min="0" step="1" [ngModel]="days()" (ngModelChange)="days.set($event)" aria-describedby="exchange-days-help">
+      </div>
+      <p id="exchange-days-help" class="help">Informe um número inteiro igual ou maior que zero.</p>
+      <label class="option" for="exchange-receipt">
+        <span>Possui comprovante de compra</span>
+        <input id="exchange-receipt" type="checkbox" [ngModel]="hasReceipt()" (ngModelChange)="hasReceipt.set($event)">
+      </label>
+      <label class="option" for="exchange-defective">
+        <span>Produto apresenta defeito</span>
+        <input id="exchange-defective" type="checkbox" [ngModel]="defective()" (ngModelChange)="defective.set($event)">
+      </label>
+      <label class="option" for="exchange-opened">
+        <span>Embalagem foi aberta</span>
+        <input id="exchange-opened" type="checkbox" [ngModel]="opened()" (ngModelChange)="opened.set($event)">
+      </label>
+    </div>
+    <div class="result" aria-live="polite">
+      <span class="result-label">RESULTADO DA ANÁLISE</span>
+      @if (decision(); as current) {
+        <strong [class.refused]="!current.approved">{{ current.approved ? 'Troca aprovada' : 'Troca recusada' }}</strong>
+        <p>{{ current.message }}</p>
+      } @else {
+        <strong class="refused">Dados inválidos</strong>
+        <p>Informe um número inteiro de dias igual ou maior que zero.</p>
+      }
+    </div>
+  </div>
+</section>
