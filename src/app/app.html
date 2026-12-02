@@ -11,27 +11,32 @@
     <section class="intro">
       <div>
         <p class="eyebrow"><span>01</span> LABORATÓRIO DE MODERNIZAÇÃO</p>
-        <h1>Um pedido simples.<br><em>Duas histórias.</em></h1>
-        <p class="intro-copy">Explore como o agente entende regras existentes e transforma documentação em novas funcionalidades.</p>
+        <h1>Três cenários.<br><em>Um laboratório.</em></h1>
+        <p class="intro-copy">Explore regras existentes, compare evidências e transforme documentação em novas funcionalidades.</p>
       </div>
       <aside class="intro-aside">
         <span class="spark" aria-hidden="true">✳</span>
         <p>DO LEGADO<br><strong>AO NOVO</strong></p>
-        <span class="aside-number">01 — 02</span>
+        <span class="aside-number">01 — 03</span>
       </aside>
     </section>
 
     <section class="scenario-strip" aria-label="Cenários da demonstração">
-      <div class="scenario">
+      <a class="scenario" href="#exchange-heading">
         <span class="scenario-icon">01</span>
-        <div><strong>Entender o legado</strong><small>Regras em código, prontas para descoberta</small></div>
+        <div><strong>Solicitação de troca</strong><small>Compare regras e documentação</small></div>
         <span class="tag live">FUNCIONAL</span>
-      </div>
-      <div class="scenario">
-        <span class="scenario-icon lilac">02</span>
-        <div><strong>Criar a partir da documentação</strong><small>Regras no TechDocs, implementação pendente</small></div>
-        <span class="tag pending">A IMPLEMENTAR</span>
-      </div>
+      </a>
+      <a class="scenario" href="#account-heading">
+        <span class="scenario-icon">02</span>
+        <div><strong>Fechamento de contas</strong><small>Conheça o legado Python</small></div>
+        <span class="tag live">LOCAL</span>
+      </a>
+      <a class="scenario" href="#coupon-heading">
+        <span class="scenario-icon lilac">03</span>
+        <div><strong>Cupom de desconto</strong><small>Regras no TechDocs</small></div>
+        <span class="tag pending">PENDENTE</span>
+      </a>
     </section>
 
     <div class="content-heading">
@@ -84,13 +89,15 @@
 
     <section class="coupon-card" aria-labelledby="coupon-heading">
       <div class="coupon-icon" aria-hidden="true">%</div>
-      <div class="coupon-description"><div class="coupon-title"><h3 id="coupon-heading">Cupom de desconto</h3><span class="tag pending">CENÁRIO 02</span></div><p>A interface está preparada. As regras estão no TechDocs e a implementação será feita pelo agente.</p></div>
+      <div class="coupon-description"><div class="coupon-title"><h3 id="coupon-heading">Cupom de desconto</h3><span class="tag pending">CENÁRIO 03</span></div><p>A interface está preparada. As regras estão no TechDocs e a implementação será feita pelo agente.</p></div>
       <div class="coupon-action"><label class="visually-hidden" for="coupon">Cupom</label><input id="coupon" placeholder="Digite seu cupom" disabled><button type="button" disabled>Aplicar →</button><small>Disponível após implementar a funcionalidade.</small></div>
     </section>
 
     <app-exchange-panel />
 
-    <section class="footer-note"><span>✦</span><p><strong>Uma demonstração, duas possibilidades.</strong> Use o agente para documentar o legado ou implementar a funcionalidade pendente.</p><span class="footer-mark">A / LAB</span></section>
+    <app-legacy-account-panel />
+
+    <section class="footer-note"><span>✦</span><p><strong>Uma demonstração, três cenários.</strong> Compare regras, documente o legado e explore a funcionalidade pendente.</p><span class="footer-mark">A / LAB</span></section>
   </main>
   <footer><span>AURORA LAB <b>•</b> EXPERIÊNCIA LOCAL</span><span>FEITO PARA EXPLORAR O POSSÍVEL ↗</span></footer>
 </div>

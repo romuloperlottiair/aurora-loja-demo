@@ -3,10 +3,11 @@ import { Component, computed, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { calculateLegacyOrder } from './legacy-order';
 import { ExchangePanel } from './exchange/exchange-panel';
+import { LegacyAccountPanel } from './legacy-accounts/legacy-account-panel';
 
 @Component({
   selector: 'app-root',
-  imports: [CurrencyPipe, FormsModule, ExchangePanel],
+  imports: [CurrencyPipe, FormsModule, ExchangePanel, LegacyAccountPanel],
   templateUrl: './app.html',
   styleUrl: './app.css',
 })

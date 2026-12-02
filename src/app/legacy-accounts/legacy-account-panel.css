@@ -1,0 +1,18 @@
+fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+.input-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; border-bottom: 1px solid #eeefe9; padding: 10px 0; color: #374638; font-size: 12px; font-weight: 700; }
+.input-row small { display: block; color: #8c9389; font-size: 10px; font-weight: 400; margin-top: 3px; }
+.input-row input, .input-row select { width: 130px; padding: 9px; border: 1px solid #dfe3da; border-radius: 5px; background: #fff; color: #374638; }
+.account .option { border-top: 0; border-bottom: 1px solid #eeefe9; }
+.calculate { margin-top: 16px; padding: 10px 14px; border: 0; border-radius: 5px; background: #527b59; color: #fff; font-weight: 700; cursor: pointer; }
+.calculate:hover { background: #406649; }
+button:disabled, fieldset:disabled { opacity: .6; cursor: wait; }
+.examples button.selected { background: #dcebd8; border-color: #9cbe99; color: #294d31; }
+.result .example-description { margin: -10px 0 12px; }
+.result .breakdown { margin: 16px 0 0; }
+.breakdown div { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; color: #526553; font-size: 12px; }
+.breakdown dt, .breakdown dd { margin: 0; }
+.breakdown dd { font-weight: 700; text-align: right; }
+.breakdown .account-total { border-top: 1px solid #d6e3d3; margin-top: 5px; padding-top: 12px; color: #294d31; font-size: 16px; font-weight: 700; }
+.result .disclaimer { border-top: 1px solid #dce8d9; margin-top: 20px; padding-top: 12px; font-size: 10px; }
+.result code { overflow-wrap: anywhere; }
+select:focus-visible { outline: 3px solid #7259c4; outline-offset: 3px; }

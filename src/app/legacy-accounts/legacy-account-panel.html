@@ -1,0 +1,96 @@
+<section class="exchange account" aria-labelledby="account-heading">
+  <div class="heading">
+    <div>
+      <p class="eyebrow">✦ &nbsp; CENÁRIO 02 · INTERATIVO</p>
+      <h2 id="account-heading">Fechamento de contas</h2>
+      <p class="intro">Simule o legado Python com dados fictícios, sem registrar ou cobrar uma conta.</p>
+    </div>
+    <span class="badge">LEGADO PYTHON</span>
+  </div>
+
+  <div class="examples" aria-label="Casos de fechamento para experimentar">
+    <span>EXPERIMENTE</span>
+    @for (example of examples; track example.id) {
+      <button type="button" [attr.data-example]="example.id" [disabled]="loading()"
+        [class.selected]="selectedExample()?.id === example.id" (click)="selectExample(example)">
+        {{ example.label }}
+      </button>
+    }
+  </div>
+
+  <div class="layout">
+    <form class="fields" (ngSubmit)="calculate()">
+      <fieldset [disabled]="loading()">
+        <label class="input-row" for="account-amount">
+          <span>Valor da conta <small>em reais</small></span>
+          <input id="account-amount" name="amount" type="text" inputmode="decimal"
+            [ngModel]="amount()" (ngModelChange)="amount.set($event); invalidate()">
+        </label>
+        <label class="input-row" for="account-plan">
+          <span>Plano</span>
+          <select id="account-plan" name="plan"
+            [ngModel]="plan()" (ngModelChange)="plan.set($event); invalidate()">
+            <option value="PADRAO">Padrão</option>
+            <option value="PREMIUM">Premium</option>
+          </select>
+        </label>
+        <label class="input-row" for="account-months">
+          <span>Tempo no plano <small>em meses</small></span>
+          <input id="account-months" name="months" type="number" min="0" step="1"
+            [ngModel]="months()" (ngModelChange)="months.set($event); invalidate()">
+        </label>
+        <label class="input-row" for="account-delay">
+          <span>Atraso <small>em dias</small></span>
+          <input id="account-delay" name="delay" type="number" min="0" step="1"
+            [ngModel]="delay()" (ngModelChange)="delay.set($event); invalidate()">
+        </label>
+        <label class="option" for="account-active">
+          <span>Conta ativa</span>
+          <input id="account-active" name="active" type="checkbox"
+            [ngModel]="active()" (ngModelChange)="active.set($event); invalidate()">
+        </label>
+        <label class="option" for="account-exempt">
+          <span>Isenta de tarifa</span>
+          <input id="account-exempt" name="exempt" type="checkbox"
+            [ngModel]="exempt()" (ngModelChange)="exempt.set($event); invalidate()">
+        </label>
+        <button class="calculate" type="submit">Calcular fechamento</button>
+      </fieldset>
+    </form>
+
+    <div class="result" aria-live="polite">
+      <span class="result-label">RESULTADO DO LEGADO</span>
+      @if (loading()) {
+        <strong>Calculando...</strong>
+      } @else if (error(); as currentError) {
+        <strong class="refused">Não foi possível calcular</strong>
+        <p role="alert">{{ currentError }}</p>
+        @if (serviceError()) {
+          <p>Se o serviço estiver indisponível, na pasta aurora-agent-lab execute <code>python -B -m aurora_lab.legacy_api</code>.</p>
+        }
+      } @else if (result(); as current) {
+        @if (selectedExample(); as example) {
+          <p class="example-description">{{ example.description }}</p>
+        }
+        @if (current.situacao === 'RECUSADO') {
+          <strong class="refused">Fechamento recusado</strong>
+          <p>{{ current.motivo === 'INATIVO' ? 'Motivo: conta inativa.' : 'Motivo: atraso superior a 60 dias.' }}</p>
+        } @else {
+          <strong>Conta emitida</strong>
+          <dl class="breakdown">
+            <div><dt>Valor bruto</dt><dd>{{ current.bruto / 100 | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</dd></div>
+            <div><dt>Desconto</dt><dd>− {{ current.desconto / 100 | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</dd></div>
+            <div><dt>Multa</dt><dd>{{ current.multa / 100 | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</dd></div>
+            <div><dt>Juros</dt><dd>{{ current.juros / 100 | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</dd></div>
+            <div><dt>Tarifa</dt><dd>{{ current.tarifa / 100 | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</dd></div>
+            <div class="account-total"><dt>Total</dt><dd>{{ current.total / 100 | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</dd></div>
+          </dl>
+        }
+      } @else {
+        <strong>Pronto para simular</strong>
+        <p>Escolha um exemplo ou informe os dados e clique em Calcular fechamento.</p>
+      }
+      <p class="disclaimer">Comportamento observado no legado; regras pendentes de validação pelo negócio.</p>
+    </div>
+  </div>
+</section>

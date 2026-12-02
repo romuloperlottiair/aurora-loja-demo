@@ -1,9 +1,10 @@
 # Aurora Loja — demonstração do agente
 
-Loja Angular sintética para demonstrar dois fluxos do AURORA Projetos: descobrir
-regras de um cálculo legado e propor/implementar uma funcionalidade a partir do
-TechDocs consultado pelo MCP. Não há servidor de pagamentos, backend, dados
-reais nem dependência de rede para usar a interface depois da instalação.
+Loja Angular sintética para demonstrar três cenários do AURORA Projetos:
+comparar regras de troca, descobrir regras de fechamento de contas e implementar
+um cupom a partir do TechDocs consultado pelo MCP. Não há pagamentos ou dados
+reais. O fechamento de contas usa um serviço Python local opcional; os demais
+simuladores continuam funcionando sem ele.
 
 ## Abrir e executar
 
@@ -11,8 +12,9 @@ Requisitos: Node.js 20.19+ ou 22.12+ (inclusive 24), npm e VS Code com Copilot.
 Para consulta ao TechDocs: Python, runtime AURORA confiável, Docker e o
 Backstage/MCP locais em execução. Use versões compatíveis com Angular 20.
 
+Na raiz do projeto `aurora-loja-demo`, execute:
+
 ```powershell
-Set-Location 'C:\Users\RomuloEmanuelLongoPe\Desktop\DEV\Evangelista\aurora-loja-demo'
 npm install
 npm start
 ```
@@ -32,7 +34,20 @@ npm test -- --watch=false --browsers=ChromeHeadless
 O segundo comando requer Google Chrome ou Chromium disponível para o Karma.
 Se necessário, defina `CHROME_BIN` com o caminho do navegador instalado.
 
-## Cenario 1 — da documentação para o código
+### Cenário 02 — fechamento de contas
+
+Para usar o painel **Fechamento de contas**, abra outro terminal na raiz do
+projeto irmão `aurora-agent-lab` e execute:
+
+```powershell
+python -B -m aurora_lab.legacy_api
+```
+
+O serviço atende somente em `127.0.0.1:8765`, executa o cálculo Python original
+e não registra contas. Abra a loja em `localhost` ou `127.0.0.1` por HTTP.
+Se o serviço não estiver disponível, o painel informa o erro.
+
+## Cenário 03 — da documentação para o código
 
 O cartão **Cupom de desconto** é intencionalmente apenas uma casca visual:
 campo e botão estão desabilitados, sem lógica de cupom. Isso não representa
@@ -58,7 +73,7 @@ e testar. Uma falha de aquisição obrigatória bloqueia o exercício: não use
 uma cópia antiga como se fosse o TechDocs atualizado. O conector guarda um
 snapshot local; use-o apenas se a política de dados da organização permitir.
 
-## Cenario 2 — descobrir e documentar o legado
+## Exercício adicional — descobrir e documentar o cálculo de pedidos
 
 O código funcional está em `src\app\legacy-order.ts`; a interface usa esse
 cálculo em `src\app\app.ts` e `src\app\app.html`. Os testes de caracterização
