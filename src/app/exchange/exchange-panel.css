@@ -7,6 +7,11 @@ h2 { color: #263328; font: 400 31px Georgia, serif; letter-spacing: -.035em; mar
 .intro, .help { color: #8c9389; font-size: 11px; line-height: 1.6; }
 .intro { margin: 0 0 24px; }
 .badge { background: #eff5eb; color: #6b8d65; border-radius: 4px; padding: 6px 8px; font-size: 9px; font-weight: 750; letter-spacing: .06em; white-space: nowrap; }
+.examples { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 24px; }
+.examples span { color: #7e887b; font-size: 10px; font-weight: 800; letter-spacing: .1em; margin-right: 4px; }
+.examples button { background: #f3f6ef; border: 1px solid #dfe9d9; border-radius: 20px; color: #506b52; cursor: pointer; font-size: 11px; padding: 8px 12px; }
+.examples button:hover { background: #e6eee0; }
+.examples button:focus-visible { outline: 2px solid #527b59; outline-offset: 2px; }
 .layout { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
 .days-field, .option { display: flex; justify-content: space-between; align-items: center; gap: 12px; color: #374638; font-size: 12px; font-weight: 700; }
 .days-field input { width: 90px; padding: 9px; border: 1px solid #dfe3da; border-radius: 5px; text-align: center; }

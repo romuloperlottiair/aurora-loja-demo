@@ -14,6 +14,13 @@ export class ExchangePanel {
   protected readonly defective = signal(false);
   protected readonly opened = signal(false);
 
+  protected applyExample(days: number, defective: boolean): void {
+    this.days.set(days);
+    this.hasReceipt.set(true);
+    this.defective.set(defective);
+    this.opened.set(false);
+  }
+
   protected readonly decision = computed(() => {
     const days = this.days();
     if (days === null || !Number.isInteger(days) || days < 0) return null;

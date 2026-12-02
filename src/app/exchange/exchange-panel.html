@@ -8,6 +8,15 @@
     <span class="badge">LEGADO FUNCIONAL</span>
   </div>
 
+  <div class="examples" aria-label="Casos para experimentar">
+    <span>EXPERIMENTE</span>
+    <button type="button" (click)="applyExample(30, false)">Sem defeito · 30 dias</button>
+    <button type="button" (click)="applyExample(31, false)">Sem defeito · 31 dias</button>
+    <button type="button" (click)="applyExample(45, false)">Sem defeito · 45 dias</button>
+    <button type="button" (click)="applyExample(90, true)">Com defeito · 90 dias</button>
+    <button type="button" (click)="applyExample(91, true)">Com defeito · 91 dias</button>
+  </div>
+
   <div class="layout">
     <div class="fields">
       <div class="days-field">

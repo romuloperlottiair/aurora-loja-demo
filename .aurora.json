@@ -1,7 +1,10 @@
 {
   "entity": "component:default/legacy-accounts",
   "cache_minutes": 60,
+  "cache_location": "project",
   "documents": {
-    "regras-cupom": "loja-cupom-desconto"
+    "regras-cupom": "loja-cupom-desconto",
+    "regras-arquitetura": "loja-arquitetura",
+    "regras-troca": "loja-trocas"
   }
 }
